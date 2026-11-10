@@ -390,6 +390,8 @@ h2 .gold { color: var(--gold); }
   opacity: 0;
   transition: opacity .7s ease;
 }
+/* photo verticale (Événements) : pas de zoom, cadrée sur le visage */
+.srv-img--portrait { transform: none; object-position: center 45%; }
 .srv-img--active { opacity: 1; }
 .services-photo-label {
   position: absolute;
