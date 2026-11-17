@@ -16,6 +16,7 @@ Bibliothèque standard uniquement. Mode d'emploi : fashion/AJOUTER-UNE-SAISON.md
 
 import html
 import json
+import os
 import re
 import shutil
 import struct
@@ -165,17 +166,47 @@ def probe_size(path):
     return w, h
 
 
+RM_PY = os.environ.get('RM_PY', os.path.expanduser('~/.rm-watermark/bin/python'))
+RM_MARK = ROOT / 'tools' / 'rm_mark.py'
+EXIF_RM = None
+
+
+def rm_mark(png, label):
+    """Signature RM cachée + registre (voir tools/rm_mark.py). Sans l'outil, on prévient et on continue."""
+    if not Path(RM_PY).exists():
+        warn('protection', f'signature RM non ajoutée ({label}) : outil absent ({RM_PY})')
+        return
+    subprocess.run([RM_PY, str(RM_MARK), str(png), '--inplace', '--label', label], check=True,
+                   stdout=subprocess.DEVNULL)
+
+
+def rm_exif(dst):
+    """Ajoute l'auteur et le copyright dans le WebP final, sans le réencoder."""
+    global EXIF_RM
+    if not shutil.which('webpmux') or not Path(RM_PY).exists():
+        return
+    if EXIF_RM is None:
+        EXIF_RM = Path(tempfile.gettempdir()) / 'rm-copyright.exif'
+        subprocess.run([RM_PY, '-c', 'import piexif,sys; open(sys.argv[1],"wb").write(piexif.dump({"0th": {315: "Romain Maulavé".encode(), 33432: "© Romain Maulavé — romainmaulave.com — Tous droits réservés".encode()}}))', str(EXIF_RM)], check=True)
+    tmp = dst.with_suffix('.tmp.webp')
+    subprocess.run(['webpmux', '-set', 'exif', str(EXIF_RM), str(dst), '-o', str(tmp)], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    tmp.replace(dst)
+
+
 def encode(src, dst, width, orient, max_bytes=None, quality=None):
     vf = ','.join(filter(None, [ROTATE.get(orient), f"scale='min({width},iw)':-2:flags=lanczos"]))
     with tempfile.TemporaryDirectory() as tmp:
         png = Path(tmp) / 'frame.png'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-vf', vf,
                         '-frames:v', '1', str(png)], check=True)
+        rm_mark(png, str(dst.relative_to(ROOT)))
         for q in ([quality] if quality else QUALITIES):
             subprocess.run(['cwebp', '-quiet', '-q', str(q), '-m', '6', '-metadata', 'none',
                             str(png), '-o', str(dst)], check=True)
             if not max_bytes or dst.stat().st_size <= max_bytes:
                 break
+        rm_exif(dst)
 
 
 def process_images(slug, season_dir, out_dir, files):
