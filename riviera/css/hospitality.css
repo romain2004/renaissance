@@ -206,7 +206,22 @@ h3 { font-weight: inherit; }
   background: var(--gold);
   transform: rotate(45deg);
 }
-.plan-btn { margin-top: auto; text-align: center; }
+.plan-btn {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.2rem;
+  padding: .8rem 1rem;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: .16em;
+}
+.plan-btn.btn-outline { border-color: rgba(13,17,23,.25); }
+.plan--featured .plan-btn.btn-gold { border-color: var(--gold); }
 
 .plan--featured { background: var(--navy); color: var(--white); border-color: var(--navy); }
 .plan--featured .plan-target { color: var(--gold); }
