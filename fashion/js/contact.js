@@ -100,7 +100,7 @@
       projet: data.project,
       date: data.date || '—',
       message: data.message,
-      _subject: 'Nouveau message du site — ' + data.project,
+      _subject: 'Nouveau message du site — ' + (form.dataset.subject ? form.dataset.subject + ' — ' : '') + data.project,
       _template: 'table',
       _captcha: 'false'
     };

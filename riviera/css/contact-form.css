@@ -1,0 +1,105 @@
+/* ============================================================
+   FORMULAIRE DE CONTACT — pages Riviera (particuliers + établissements)
+   Même logique que fashion/contact.html, aux couleurs de la Riviera (doré).
+   ============================================================ */
+.ct-form {
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  text-align: left;
+  background: rgba(10,14,20,.55);
+  border: 1px solid rgba(201,169,110,.22);
+  padding: 2.4rem 2.2rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.ct-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.ct-field { display: flex; flex-direction: column; gap: .7rem; border: 0; margin: 0; padding: 0; min-width: 0; }
+.ct-field label, .ct-field legend {
+  font-family: var(--dm);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(250,248,244,.6);
+  padding: 0;
+}
+.ct-optional { letter-spacing: .08em; text-transform: none; }
+.ct-field input[type="text"], .ct-field input[type="email"], .ct-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .55rem 0 .7rem;
+  border: 0;
+  border-bottom: 1px solid rgba(250,248,244,.25);
+  border-radius: 0;
+  background: transparent;
+  color: #FAF8F4;
+  font-family: var(--dm);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: border-color .25s ease;
+}
+.ct-field textarea { resize: vertical; min-height: 110px; }
+.ct-field input::placeholder { color: rgba(250,248,244,.35); }
+.ct-field input:focus, .ct-field textarea:focus { outline: none; border-bottom-color: var(--gold); }
+.ct-chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ct-chip { position: relative; cursor: pointer; }
+.ct-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ct-chip span {
+  display: inline-block;
+  padding: .7rem 1rem;
+  border: 1px solid rgba(250,248,244,.25);
+  font-family: var(--dm);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #FAF8F4;
+  transition: border-color .25s ease, color .25s ease, background-color .25s ease;
+}
+.ct-chip:hover span { border-color: rgba(201,169,110,.6); }
+.ct-chip input:checked + span { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,.08); }
+.ct-chip input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: 3px; }
+.ct-submit {
+  align-self: flex-start;
+  padding: 1rem 2.6rem;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--navy, #0D1117);
+  font-family: var(--dm);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .25s ease;
+}
+.ct-submit:hover, .ct-submit:focus-visible { background: var(--gold2, #d8bb85); outline: none; }
+.ct-submit[disabled] { opacity: .6; cursor: wait; }
+.ct-error { margin: 0; font-family: var(--dm); font-size: .8rem; color: #ff9b8a; }
+.ct-field.has-error input, .ct-field.has-error textarea { border-bottom-color: #ff9b8a; }
+.ct-field.has-error .ct-chip span { border-color: rgba(255,155,138,.6); }
+.ct-status { margin: 0; font-family: var(--dm); font-size: .95rem; line-height: 1.6; color: #FAF8F4; }
+.ct-status:empty { display: none; }
+.ct-status.is-ok { color: var(--gold); }
+.ct-status.is-error { color: #ff9b8a; }
+.ct-status a { color: inherit; }
+.ct-alt {
+  font-family: var(--dm);
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(250,248,244,.55);
+  margin: 0 0 1rem;
+}
+.ct-mail { letter-spacing: .12em; }
+
+@media (max-width: 768px) {
+  .ct-form { padding: 1.6rem 1.2rem; gap: 1.6rem; width: 100%; box-sizing: border-box; }
+  .ct-row { grid-template-columns: 1fr; gap: 1.6rem; }
+  .ct-submit { align-self: stretch; text-align: center; }
+  .ct-mail { width: 100%; text-align: center; word-break: break-all; }
+}

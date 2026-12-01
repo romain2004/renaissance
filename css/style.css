@@ -680,7 +680,8 @@ a { color: inherit; text-decoration: none; }
 
   /* Nom principal — plein écran */
   .hero__mobile-name {
-    flex: 1;
+    flex: 0 0 auto;
+    padding-top: 22svh !important;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -753,7 +754,7 @@ a { color: inherit; text-decoration: none; }
 
   .hero__mobile-card {
     position: relative;
-    height: 224px;
+    height: clamp(224px, 38svh, 340px);
     border-radius: 3px;
     overflow: hidden;
     display: flex;
