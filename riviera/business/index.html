@@ -338,16 +338,11 @@
             <input type="email" id="ct-email" name="email" required autocomplete="email">
           </div>
         </div>
-        <fieldset class="ct-field ct-choices">
-          <legend data-fr="Votre projet" data-en="Your project">Votre projet</legend>
-          <div class="ct-chips">
-              <label class="ct-chip"><input type="radio" name="project" value="Hôtel" required><span data-fr="Hôtel" data-en="Hotel">Hôtel</span></label>
-              <label class="ct-chip"><input type="radio" name="project" value="Beach club"><span data-fr="Beach club" data-en="Beach club">Beach club</span></label>
-              <label class="ct-chip"><input type="radio" name="project" value="Restaurant"><span data-fr="Restaurant" data-en="Restaurant">Restaurant</span></label>
-              <label class="ct-chip"><input type="radio" name="project" value="Boutique"><span data-fr="Boutique" data-en="Boutique">Boutique</span></label>
-              <label class="ct-chip"><input type="radio" name="project" value="Autre"><span data-fr="Autre" data-en="Other">Autre</span></label>
-          </div>
-        </fieldset>
+        <div class="ct-field">
+          <label for="ct-project" data-fr="Votre projet" data-en="Your project">Votre projet</label>
+          <input type="text" id="ct-project" name="project" autocomplete="off"
+                 data-ph-fr="Ex. : beach club, contenu pour toute la saison" data-ph-en="E.g. beach club, content for the whole season" placeholder="Ex. : beach club, contenu pour toute la saison">
+        </div>
         <div class="ct-field">
           <label for="ct-date"><span data-fr="Date ou période" data-en="Date or period">Date ou période</span> <span class="ct-optional" data-fr="(facultatif)" data-en="(optional)">(facultatif)</span></label>
           <input type="text" id="ct-date" name="date" autocomplete="off"
@@ -381,7 +376,7 @@
   </footer>
 
   <script src="../js/main.js"></script>
-  <script src="../js/contact.js?v=2"></script>
+  <script src="../js/contact.js?v=3"></script>
   <script src="/js/scroll-indicator.js" data-variant="sun" defer></script>
 </body>
 </html>

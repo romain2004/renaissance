@@ -78,7 +78,7 @@
     var data = {
       name: F['name'].value.trim(),
       email: F['email'].value.trim(),
-      project: (form.querySelector('input[name="project"]:checked') || {}).value || '',
+      project: F['project'].value.trim(),
       date: F['date'].value.trim(),
       message: F['message'].value.trim()
     };
@@ -87,7 +87,6 @@
     function bad(el, key) { fieldError(el.closest('.ct-field'), key); first = first || el; }
     if (!data.name) bad(F['name'], 'required');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) bad(F['email'], data.email ? 'email' : 'required');
-    if (!data.project) bad(form.querySelector('input[name="project"]'), 'project');
     if (!data.message) bad(F['message'], 'required');
     if (first) { first.focus(); return; }
 
@@ -97,10 +96,10 @@
     var payload = {
       name: data.name,
       email: data.email,
-      projet: data.project,
+      projet: data.project || '—',
       date: data.date || '—',
       message: data.message,
-      _subject: 'Nouveau message du site — ' + (form.dataset.subject ? form.dataset.subject + ' — ' : '') + data.project,
+      _subject: 'Nouveau message du site — ' + (form.dataset.subject ? form.dataset.subject + ' — ' : '') + (data.project || data.name),
       _template: 'table',
       _captcha: 'false'
     };

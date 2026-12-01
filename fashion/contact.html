@@ -78,16 +78,11 @@
           <input type="email" id="ct-email" name="email" required autocomplete="email">
         </div>
 
-        <fieldset class="ct-field ct-choices">
-          <legend data-fr="Projet" data-en="Project">Projet</legend>
-          <div class="ct-chips">
-            <label class="ct-chip"><input type="radio" name="project" value="Fashion Week" required><span>Fashion Week</span></label>
-            <label class="ct-chip"><input type="radio" name="project" value="Éditorial"><span data-fr="Éditorial" data-en="Editorial">Éditorial</span></label>
-            <label class="ct-chip"><input type="radio" name="project" value="Campagne de marque"><span data-fr="Campagne de marque" data-en="Brand campaign">Campagne de marque</span></label>
-            <label class="ct-chip"><input type="radio" name="project" value="Particulier"><span data-fr="Particulier" data-en="Private client">Particulier</span></label>
-            <label class="ct-chip"><input type="radio" name="project" value="Établissement"><span data-fr="Établissement" data-en="Business">Établissement</span></label>
-          </div>
-        </fieldset>
+        <div class="ct-field">
+          <label for="ct-project" data-fr="Votre projet" data-en="Your project">Votre projet</label>
+          <input type="text" id="ct-project" name="project" autocomplete="off"
+                 data-ph-fr="Ex. : couverture d'un défilé, éditorial…" data-ph-en="E.g. runway coverage, editorial…" placeholder="Ex. : couverture d'un défilé, éditorial…">
+        </div>
 
         <div class="ct-field">
           <label for="ct-date"><span data-fr="Date ou période" data-en="Date or period">Date ou période</span> <span class="ct-optional" data-fr="(facultatif)" data-en="(optional)">(facultatif)</span></label>
@@ -131,7 +126,7 @@
 
   <script src="js/main.js"></script>
   <script src="js/seasons.js"></script>
-  <script src="js/contact.js?v=2"></script>
+  <script src="js/contact.js?v=3"></script>
   <script src="/js/scroll-indicator.js" data-variant="dot" defer></script>
 </body>
 </html>
