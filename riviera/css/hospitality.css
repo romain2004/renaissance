@@ -130,7 +130,7 @@ h3 { font-weight: inherit; }
 /* ── 4. OFFRES ── */
 .plans {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   align-items: stretch;
 }
@@ -217,8 +217,9 @@ h3 { font-weight: inherit; }
   box-sizing: border-box;
   border: 1px solid transparent;
   text-align: center;
-  white-space: nowrap;
-  letter-spacing: .16em;
+  white-space: normal;
+  line-height: 1.4;
+  letter-spacing: .14em;
 }
 .plan-btn.btn-outline { border-color: rgba(13,17,23,.25); }
 .plan--featured .plan-btn.btn-gold { border-color: var(--gold); }
@@ -333,9 +334,8 @@ h3 { font-weight: inherit; }
 }
 
 /* ── 9. CONTACT — base #contact Riviera, image en <img> lazy ── */
+/* Fond : la même mer que la page Particuliers (règle #contact de style.css) */
 #contact.h-contact {
-  background: var(--black);
-  background-attachment: scroll;
   padding: clamp(7rem, 14vw, 12rem) var(--gutter);
 }
 .h-contact-img {
@@ -344,11 +344,7 @@ h3 { font-weight: inherit; }
   object-fit: cover;
   object-position: center 40%;
 }
-#contact.h-contact::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(10,14,20,.62) 0%, rgba(10,14,20,.85) 100%);
-}
+
 .h-contact-inner { position: relative; z-index: 1; }
 .h-contact .contact-h { font-size: clamp(3.4rem, 8vw, 8rem); }
 .h-contact .contact-btns { margin-bottom: 2.5rem; }
@@ -408,9 +404,7 @@ footer { gap: 1.5rem; flex-wrap: wrap; }
   .faq-item p { padding-right: 0; }
 
   /* photo horizontale : en bandeau au-dessus du texte, pas recadrée en portrait */
-  #contact.h-contact { padding: 0 24px 5rem; min-height: 0; display: block; }
-  #contact.h-contact::after { display: none; }
-  .h-contact-img { position: relative; display: block; width: calc(100% + 48px); height: auto; aspect-ratio: 3 / 2; margin: 0 -24px 3rem; }
+  #contact.h-contact { padding: 5rem 24px; }
   .h-contact .contact-h { font-size: clamp(2.8rem, 12vw, 5rem); }
   .h-contact-inner { width: 100%; }
 }

@@ -1112,3 +1112,10 @@ body.no-scroll{ overflow:hidden; }
       url('../images/A7408577-m.webp');
   }
 }
+
+/* Écrans moyens (portable, panneau réduit) : menu plus serré pour ne pas déborder */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .nav-links { gap: 1.4rem; }
+  .nav-links a { letter-spacing: .12em; white-space: nowrap; }
+  .nav-cta { letter-spacing: .12em; white-space: nowrap; }
+}
