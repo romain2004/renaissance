@@ -104,7 +104,13 @@
       _template: 'table',
       _captcha: 'false'
     };
-    if (form.dataset.accessKey) payload.access_key = form.dataset.accessKey;
+    if (form.dataset.accessKey) {            // Web3Forms
+      payload.access_key = form.dataset.accessKey;
+      payload.subject = payload._subject;
+      payload.from_name = 'Site romainmaulave.com';
+      payload.page = location.pathname;
+      delete payload._subject; delete payload._template; delete payload._captcha;
+    }
 
     button.disabled = true;
     button.textContent = T[lang()].sending;

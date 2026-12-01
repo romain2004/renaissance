@@ -1119,3 +1119,9 @@ body.no-scroll{ overflow:hidden; }
   .nav-links a { letter-spacing: .12em; white-space: nowrap; }
   .nav-cta { letter-spacing: .12em; white-space: nowrap; }
 }
+@media (min-width: 769px) and (max-width: 1000px) {
+  .nav-links { gap: .9rem; }
+  .nav-links a { font-size: .62rem; letter-spacing: .08em; }
+  .nav-cta { font-size: .62rem; padding-left: 1rem; padding-right: 1rem; }
+  .nav-logo, .logo { white-space: nowrap; }
+}
